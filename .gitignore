@@ -1,0 +1,5 @@
+/slugd
+/slugctl
+/slug
+*.test
+coverage.txt
