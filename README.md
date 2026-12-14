@@ -19,7 +19,7 @@ libraries and its command-line tools.
 | Finality checkpoints | relayed over P2P; constrain chain selection (see below) |
 | P2P port | 29433 |
 | RPC port | 29432 |
-| DNS seed | `node.slugnight.com` |
+| DNS seed | `node.slugnight.com` (not live yet; see [Joining the network](#joining-the-network)) |
 
 ### Address and key formats
 
@@ -58,6 +58,19 @@ the P2P finality checkpoints above constrain chain selection.
 Neither mechanism reads application data. The node validates and relays
 transactions by consensus and standardness rules only, whatever their
 `OP_RETURN` outputs carry.
+
+## Joining the network
+
+The DNS seed `node.slugnight.com` does not resolve yet. Until it does, point
+your node at the public seed node directly:
+
+```sh
+./slugd --rpcuser=<user> --rpcpass=<password> --addpeer=thomas.proxy.rlwy.net:30278
+```
+
+or add `addpeer=thomas.proxy.rlwy.net:30278` to `slug.conf`. The seed
+listens on a proxied port, so use the address exactly as written here rather
+than the default P2P port.
 
 ## Build
 
